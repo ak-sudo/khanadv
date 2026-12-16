@@ -1,0 +1,3 @@
+/api/*  https://khanadvocate.onrender.com/api/:splat  200!
+/admin/*  /admin/index.html  200
+/*  /404.html  404
