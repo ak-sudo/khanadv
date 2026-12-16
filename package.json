@@ -1,0 +1,30 @@
+{
+  "name": "lawfirm",
+  "private": true,
+  "description": "Website, enquiry API and admin dashboard for an advocate-led legal practice in India.",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c yellow,cyan \"npm:dev -w server\" \"npm:dev -w client\"",
+    "build": "npm run build -w client",
+    "build:staging": "npm run build:staging -w client",
+    "build:production": "npm run build:production -w client",
+    "start": "npm start -w server",
+    "test": "npm test -w server && npm test -w client",
+    "audit:content": "npm run audit:content -w client",
+    "seed:dev": "npm run seed:dev -w server",
+    "admin:create": "npm run admin:create -w server",
+    "preview": "npm run build:staging && PORT=4173 SERVE_CLIENT_DIR=../client/dist CLIENT_ORIGINS=http://localhost:4173 npm start",
+    "preview:audit": "npm run build:audit -w client && PORT=4173 SERVE_CLIENT_DIR=../client/dist-audit CLIENT_ORIGINS=http://localhost:4173 npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

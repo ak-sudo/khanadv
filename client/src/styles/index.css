@@ -1,0 +1,463 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/newsreader/wght.css';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+@import '@fontsource-variable/inter/wght.css';
+
+/* Metric-matched local fallbacks keep layout stable while the web fonts load (CLS). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 93%;
+  ascent-override: 98%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+
+/* ─── Design tokens ─────────────────────────────────────────────────────────── */
+@theme {
+  --color-*: initial;
+  --color-navy: #101b2a;
+  --color-navy-950: #0a121d;
+  --color-navy-800: #172536;
+  --color-navy-700: #22334a;
+  --color-navy-600: #3a4c64;
+  --color-ivory: #f5f1e8;
+  --color-ivory-50: #faf8f3;
+  --color-gold: #b69a62;
+  --color-gold-light: #d3bf94;
+  --color-gold-ink: #7a6232; /* gold for text on light grounds: 5.2:1 on ivory */
+  --color-charcoal: #242a31;
+  --color-slate: #555c66; /* secondary text: 6.0:1 on ivory */
+  --color-mist: #a9b2bf; /* secondary text on navy: 7.6:1 */
+  --color-stone: #d8d2c7;
+  --color-stone-dark: #b9b0a0;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-error: #9b2c2c;
+  --color-error-50: #f9ecea;
+  --color-success: #2f6b4f;
+  --color-success-50: #e8f2ec;
+  --color-warning: #7c5300;
+  --color-warning-50: #fbf1dc;
+  --color-info: #2c4f7c;
+  --color-info-50: #e8eef6;
+
+  --font-display: 'Newsreader Variable', 'Newsreader Fallback', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Fluid type scale with sensible minimums and maximums. */
+  --text-display: clamp(2.75rem, 1.6rem + 4.4vw, 5.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.028em;
+  --text-h1: clamp(2.375rem, 1.6rem + 3.3vw, 4.5rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.024em;
+  --text-h2: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: clamp(1.375rem, 1.18rem + 0.85vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-statement: clamp(1.625rem, 1.15rem + 2vw, 2.875rem);
+  --text-statement--line-height: 1.2;
+  --text-statement--letter-spacing: -0.016em;
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.16em;
+
+  --spacing-section: clamp(5rem, 3.2rem + 7.5vw, 9.5rem);
+  --spacing-gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+
+  --shadow-panel: 0 1px 0 rgb(16 27 42 / 0.04), 0 30px 60px -30px rgb(16 27 42 / 0.28);
+  --shadow-float: 0 18px 40px -18px rgb(10 18 29 / 0.45);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    min-height: 100svh;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-gold-light);
+    color: var(--color-navy);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-ink);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold-light);
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* ─── Components ────────────────────────────────────────────────────────────── */
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-eyebrow);
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: var(--text-eyebrow--letter-spacing);
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-gold-ink);
+  }
+  .on-dark .eyebrow {
+    color: var(--color-gold);
+  }
+  .eyebrow-rule::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    transition:
+      background-color 200ms var(--ease-out-quart),
+      color 200ms var(--ease-out-quart),
+      border-color 200ms var(--ease-out-quart),
+      transform 200ms var(--ease-out-quart);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  .btn .btn-icon {
+    transition: transform 250ms var(--ease-out-quart);
+  }
+  .btn:hover:not(:disabled) .btn-icon {
+    transform: translateX(3px);
+  }
+  .btn-primary {
+    background: var(--color-navy);
+    color: var(--color-ivory-50);
+    border: 1px solid var(--color-navy);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-navy-700);
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    box-shadow: 0 10px 24px -12px rgb(16 27 42 / 0.55);
+  }
+  /* Frosted secondary button for use over soft backgrounds. */
+  .btn-glass {
+    background: rgb(255 255 255 / 0.55);
+    color: var(--color-navy);
+    border: 1px solid rgb(255 255 255 / 0.8);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 8px 24px -14px rgb(16 27 42 / 0.35);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+  .btn-glass:hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.8);
+    transform: translateY(-1px);
+  }
+  .btn-gold {
+    background: var(--color-gold);
+    color: var(--color-navy);
+    border: 1px solid var(--color-gold);
+  }
+  .btn-gold:hover:not(:disabled) {
+    background: var(--color-gold-light);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--color-navy);
+    border: 1px solid color-mix(in srgb, var(--color-navy) 30%, transparent);
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--color-navy);
+  }
+  .on-dark .btn-outline {
+    color: var(--color-ivory);
+    border-color: color-mix(in srgb, var(--color-ivory) 35%, transparent);
+  }
+  .on-dark .btn-outline:hover:not(:disabled) {
+    border-color: var(--color-ivory);
+  }
+
+  /* Underlined editorial link with a moving arrow. */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: var(--color-navy);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 200ms;
+  }
+  .link-arrow:hover {
+    text-decoration-color: currentColor;
+  }
+  .link-arrow svg {
+    transition: transform 250ms var(--ease-out-quart);
+  }
+  .link-arrow:hover svg {
+    transform: translateX(3px);
+  }
+  .on-dark .link-arrow {
+    color: var(--color-ivory);
+  }
+
+  /* Frosted-glass surfaces. Always placed over a soft background so the blur reads, and always
+     opaque enough that text keeps AA contrast even where backdrop-filter is unsupported. */
+  .glass {
+    background: rgb(255 255 255 / 0.62);
+    border: 1px solid rgb(255 255 255 / 0.85);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.7) inset,
+      0 24px 48px -28px rgb(16 27 42 / 0.28);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+  .glass-strong {
+    background: rgb(250 248 243 / 0.9);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    box-shadow: 0 30px 60px -30px rgb(16 27 42 / 0.35);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+  }
+  .glass-dark {
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.06) inset;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  /* Soft ambient light behind glass on light sections (two quiet washes, not decorative blobs). */
+  .ambient-light {
+    background:
+      radial-gradient(60% 55% at 50% 0%, rgb(182 154 98 / 0.16), transparent 70%),
+      radial-gradient(45% 40% at 85% 75%, rgb(16 27 42 / 0.06), transparent 70%),
+      var(--color-ivory);
+  }
+  .ambient-dark {
+    background:
+      radial-gradient(55% 60% at 20% 0%, rgb(182 154 98 / 0.14), transparent 70%),
+      radial-gradient(50% 50% at 90% 100%, rgb(58 76 100 / 0.5), transparent 70%),
+      var(--color-navy);
+  }
+
+  .prose-legal p + p {
+    margin-top: 1.1em;
+  }
+
+  /* Form controls */
+  .field-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-charcoal);
+    margin-bottom: 0.5rem;
+  }
+  .field-control {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--color-white);
+    color: var(--color-charcoal);
+    border: 1px solid var(--color-stone-dark);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    line-height: 1.45;
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
+  }
+  .field-control::placeholder {
+    color: #7a7f87;
+  }
+  .field-control:hover {
+    border-color: var(--color-slate);
+  }
+  .field-control:focus {
+    outline: none;
+    border-color: var(--color-navy);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 45%, transparent);
+  }
+  .field-control[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+  .field-error {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.45rem;
+    font-size: 0.8125rem;
+    color: var(--color-error);
+  }
+  .field-hint {
+    margin-top: 0.45rem;
+    font-size: 0.8125rem;
+    color: var(--color-slate);
+  }
+
+  /* Preview-only placeholder marker. Never present in production builds. */
+  .pending-mark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
+    border-bottom: 1px dashed var(--color-warning);
+    cursor: help;
+  }
+  .pending-tag {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    padding: 0.35em 0.6em;
+    border-radius: 9999px;
+    background: var(--color-warning-50);
+    color: var(--color-warning);
+    border: 1px solid color-mix(in srgb, var(--color-warning) 35%, transparent);
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+}
+
+/* ─── Motion ────────────────────────────────────────────────────────────────── */
+/* Content is visible by default (no-JS, prerender). JS marks only below-the-fold
+   elements as pending, so nothing above the fold ever flashes or waits. */
+[data-reveal='pending'] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 900ms var(--ease-out-quart),
+    transform 900ms var(--ease-out-quart);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 700ms var(--ease-out-quart) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
+  .motif-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: draw-line 2.4s var(--ease-in-out-soft) both;
+  }
+  .motif-fade {
+    animation: fade-in 1.6s var(--ease-out-quart) 0.5s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
