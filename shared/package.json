@@ -1,0 +1,10 @@
+{
+  "name": "@lawfirm/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Constants and validation rules shared by the client and the server.",
+  "exports": {
+    ".": "./src/index.js"
+  }
+}
