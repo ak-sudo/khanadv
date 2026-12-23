@@ -1,5 +1,60 @@
 # Deployment
 
+## Current production setup (Netlify + Render + MongoDB Atlas)
+
+Site: https://khanbiswaslegalassociates.netlify.app. Netlify serves the prerendered site and proxies `/api/*` and
+`/socket.io/*` to the Render API, so the browser only ever talks to one origin and the session cookie stays
+first-party.
+
+### 1. MongoDB Atlas (database)
+
+1. Create a cluster (the free M0 tier is enough to start) in a region close to Render's region, e.g. Mumbai or Singapore.
+2. **Database Access** → add a user with a long generated password and the role *readWrite* on the database
+   `lawfirm` only (not Atlas admin).
+3. **Network Access** → Render's free plan has no fixed outbound IP, so allow `0.0.0.0/0`. The database is then
+   protected by the strong password and TLS only; move to a paid Render plan with static IPs to restrict this later.
+4. **Connect → Drivers** → copy the `mongodb+srv://…` string, put the user and password in, and add the database
+   name: `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/lawfirm?retryWrites=true&w=majority`.
+   Atlas connections always use TLS.
+5. Backups: M0 has no automatic backups. Run `mongodump` regularly to encrypted storage, or upgrade to a tier
+   with continuous backup, and test a restore.
+
+### 2. Render (API)
+
+Use the Blueprint (`render.yaml`) or set the existing service to match it:
+
+- **Root Directory: empty** (the repository root), **Build:** `npm ci --omit=dev`, **Start:** `npm start`,
+  **Health check:** `/api/health`.
+- Environment: everything in `render.yaml` plus **`MONGODB_URI`** (the Atlas string, entered in the dashboard,
+  never committed).
+- Free instances sleep after 15 minutes idle and take up to a minute to wake, longer than Netlify's proxy waits,
+  so the first enquiry after a quiet spell can fail. Keep it awake with a free uptime monitor (e.g. UptimeRobot)
+  requesting `https://khanbiswaslegalassociates.netlify.app/api/health` every 10 minutes, or use a paid instance.
+
+### 3. Netlify (site)
+
+`netlify.toml` already sets the production build, `VITE_SITE_URL` and the proxy rules. In the Netlify dashboard,
+make sure **Build command** and **Publish directory** are not overridden (leave them to `netlify.toml`), and
+remove any `VITE_SITE_URL` variable pointing at localhost. Pushing to `main` deploys production; pull requests
+get noindex staging previews.
+
+### 4. First admin account
+
+From this computer, with the Atlas string (the password prompt is hidden):
+
+```bash
+MONGODB_URI='mongodb+srv://…/lawfirm?…' npm run admin:create -- --email khanbiswaslegal@gmail.com --name "Khan Biswas Legal" --role admin
+```
+
+Use a new password, not one that has been shared in chat or email. Never create the local test account in production.
+
+### 5. After the first deploy
+
+- Open `/api/health` on the site: it should return `{"ok":true,"data":{"status":"ok"}}`.
+- Submit a test enquiry, sign in at `/admin`, see it arrive, mark it Spam.
+- Google Search Console: add the property, submit `/sitemap.xml`, and request indexing of the home page.
+
+
 Hosting providers and URLs are not hardcoded. Everything is configured through environment variables.
 
 ## Environments
@@ -56,7 +111,7 @@ The password is read from a hidden prompt, or from `ADMIN_PASSWORD` for non-inte
 
 - Indexes are created by Mongoose on startup: enquiries by status, category and date, a unique reference, and session and audit indexes.
 - Enable encrypted backups, for example Atlas continuous backup or `mongodump` to encrypted storage, and **test restores**.
-- Schedule `npm run retention:purge -w server -- --confirm` once the retention period is agreed.
+- Retention is automatic: the API deletes enquiries closed or marked spam more than `RETENTION_DAYS` (180) days ago, with their notes, at startup and once a day, and records the count in the audit log. `npm run retention:purge` shows what would be deleted (`-- --confirm` deletes).
 
 ## Launch checklist
 

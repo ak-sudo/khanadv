@@ -8,6 +8,7 @@ export const AUDIT_ACTIONS = [
   'enquiry.viewed',
   'enquiry.status_changed',
   'enquiry.note_added',
+  'retention.purged',
 ];
 
 /**

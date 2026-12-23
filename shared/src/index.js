@@ -9,6 +9,12 @@
 export const ENQUIRY_CATEGORIES = [
   { value: 'matrimonial', label: 'Matrimonial / family' },
   { value: 'customs', label: 'Customs' },
+  { value: 'criminal', label: 'Criminal' },
+  { value: 'civil', label: 'Civil dispute' },
+  { value: 'consumer', label: 'Consumer case' },
+  { value: 'property', label: 'Property / tenancy' },
+  { value: 'cheque', label: 'Cheque bounce / recovery' },
+  { value: 'writ', label: 'Writ petition' },
   { value: 'other', label: 'Other' },
   { value: 'unsure', label: 'Not sure' },
 ];

@@ -16,6 +16,8 @@ import { enquiryRouter } from './routes/enquiry.routes.js';
 import { healthRouter } from './routes/health.routes.js';
 import { logger } from './utils/logger.js';
 
+const GOOGLE_TRANSLATE = ['https://translate.google.com', 'https://translate.googleapis.com', 'https://translate-pa.googleapis.com', 'https://www.gstatic.com'];
+
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
@@ -42,11 +44,13 @@ export function createApp() {
         useDefaults: true,
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: ["'self'"],
-          styleSrc: ["'self'", "'unsafe-inline'"],
-          imgSrc: ["'self'", 'data:'],
+          // Google's website translator hosts: loaded only after a visitor picks a language.
+          scriptSrc: ["'self'", ...GOOGLE_TRANSLATE],
+          styleSrc: ["'self'", "'unsafe-inline'", ...GOOGLE_TRANSLATE],
+          imgSrc: ["'self'", 'data:', ...GOOGLE_TRANSLATE, 'https://www.google.com', 'https://fonts.gstatic.com'],
           fontSrc: ["'self'"],
-          connectSrc: ["'self'"],
+          connectSrc: ["'self'", ...GOOGLE_TRANSLATE],
+          frameSrc: ["'self'", ...GOOGLE_TRANSLATE],
           formAction: ["'self'"],
           frameAncestors: ["'none'"],
           objectSrc: ["'none'"],

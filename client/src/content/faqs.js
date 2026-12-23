@@ -1,4 +1,4 @@
-import { pending } from '../lib/pending.js';
+import { FIRM_REVIEW } from './practiceAreas.js';
 
 export const faqCategories = [
   { id: 'general', title: 'Enquiries and engagement' },
@@ -90,9 +90,7 @@ export const faqs = [
   },
 ];
 
-export const faqReview = {
-  reviewedBy: pending('A qualified advocate must review every FAQ answer and be named as reviewer.', 'Reviewer to be named'),
-  reviewedOn: pending('Date of the advocate\'s review of the FAQs.', 'Review date pending'),
-};
+/** FAQ drafts accepted by the firm on 23 Dec 2026. */
+export const faqReview = FIRM_REVIEW;
 
 export const faqsByCategory = (category) => faqs.filter((f) => f.category === category);

@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
 import { FaqList } from '../components/FaqList.jsx';
 import { ArrowRight } from '../components/Icons.jsx';
-import { PendingTag } from '../components/Pending.jsx';
 import { Reveal } from '../components/Reveal.jsx';
 import { faqReview, faqs } from '../content/faqs.js';
 
@@ -21,7 +20,7 @@ export function FaqPreview() {
             Straight answers to common questions.
           </h2>
           <p className="mt-6 text-[0.9375rem] leading-relaxed text-slate">
-            General information, not legal advice. <PendingTag value={faqReview.reviewedBy} label="Awaiting advocate review" />
+            General information, not legal advice.
           </p>
           <Link to="/faqs/" className="btn btn-glass mt-8">
             All questions <ArrowRight className="btn-icon" />

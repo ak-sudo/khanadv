@@ -1,6 +1,5 @@
 import { Link } from 'react-router';
 import { ArrowRight } from '../components/Icons.jsx';
-import { PendingTag } from '../components/Pending.jsx';
 import { home } from '../content/home.js';
 import { practiceAreas } from '../content/practiceAreas.js';
 
@@ -10,10 +9,22 @@ import { practiceAreas } from '../content/practiceAreas.js';
  */
 export function Hero() {
   const { hero } = home;
-  const photo = (className) => (
+  // Two decorative copies of the statue: a small faded backdrop for phones and tablets, and the full image
+  // beside the text on large screens. Each <picture> swaps in a 1-pixel GIF at the other breakpoint, so a
+  // device downloads only the copy it shows. The image is the largest paint, so it loads at high priority.
+  const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  const photo = (size, className) => (
     <picture>
-      <source type="image/webp" srcSet="/images/lady-justice-photo.webp" />
-      <img src="/images/lady-justice-photo.png" alt="" width="1232" height="972" decoding="async" fetchPriority="low" className={className} />
+      <source media={size === 'small' ? '(min-width: 1024px)' : '(max-width: 1023.98px)'} srcSet={BLANK} />
+      <img
+        src={size === 'small' ? '/images/hero-lady-justice-400.webp' : '/images/hero-lady-justice-720.webp'}
+        alt=""
+        width={size === 'small' ? 400 : 720}
+        height={size === 'small' ? 392 : 706}
+        decoding="async"
+        fetchPriority="high"
+        className={className}
+      />
     </picture>
   );
 
@@ -21,7 +32,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="on-dark ambient-dark relative isolate overflow-hidden rounded-b-[2.5rem] text-ivory md:rounded-b-[3.5rem]">
       {/* Small screens: the statue sits off to the side as a faint backdrop, clear of the text. */}
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-20 -z-10 sm:-right-24 lg:hidden">
-        {photo('h-auto w-[34rem] max-w-none opacity-30 mix-blend-luminosity')}
+        {photo('small', 'h-auto w-[30rem] max-w-none opacity-30')}
       </div>
 
       <div className="page-container pt-32 pb-16 md:pt-40 md:pb-24 lg:pt-36">
@@ -38,7 +49,7 @@ export function Hero() {
             </p>
 
             <p className="mx-auto mt-8 max-w-xl text-lead text-ivory/80 lg:mx-0">
-              {hero.lead} <PendingTag value={home.approval} label="Draft copy" />
+              {hero.lead}
             </p>
 
             <div className="mt-10 flex w-full flex-col items-center gap-3 xs:w-auto xs:flex-row xs:justify-center lg:justify-start">
@@ -53,9 +64,9 @@ export function Hero() {
           </div>
 
           {/* Large screens: the statue stands beside the text, lit by a soft gold glow. Decorative. */}
-          <div aria-hidden="true" className="relative hidden justify-end lg:col-span-5 lg:-mr-10 lg:flex xl:-mr-28">
+          <div aria-hidden="true" className="relative hidden justify-end lg:col-span-5 lg:-mr-6 lg:flex xl:-mr-16">
             <div className="absolute top-[40%] left-[58%] h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgb(182_154_98/0.2),transparent_65%)]" />
-            {photo('motif-fade relative h-auto w-[27rem] max-w-none opacity-90 mix-blend-luminosity xl:w-[40rem] 2xl:w-[44rem]')}
+            {photo('large', 'relative h-auto w-[32rem] max-w-none xl:w-[36rem] 2xl:w-[38rem]')}
           </div>
         </div>
 

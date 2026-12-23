@@ -40,6 +40,8 @@ export async function prerender({ root, siteEnv, siteUrl, distDir = 'dist', ssrD
     path.join(dist, 'admin', 'index.html'),
     template.replace('<!--app-head-->', '<title>Staff sign-in</title>\n    <meta name="robots" content="noindex, nofollow">').replace('<!--app-html-->', ''),
   );
+  // Original gallery photos (full-size, with spaces in names) are not deployed: optimised copies live in /images/gallery.
+  await rm(path.join(dist, 'gallery'), { recursive: true, force: true });
   // The raw template must not be served as a page.
   await rm(path.join(dist, 'index.html.tmpl'), { force: true });
 

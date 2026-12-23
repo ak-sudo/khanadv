@@ -30,7 +30,7 @@ export const publicRoutes = [
     element: <HomePage />,
     meta: {
       path: '/',
-      title: `${firm.name} | Matrimonial, family & customs advocates`,
+      title: `${firm.name} | Advocates, New Delhi`,
       description: 'Advocates for matrimonial, family and customs matters in India: divorce, maintenance, child custody, customs notices, seizures and appeals.',
       jsonLd: [legalServiceLd(), websiteLd()],
     },
@@ -78,7 +78,7 @@ export const publicRoutes = [
       element: <AdvocateProfilePage slug={a.slug} />,
       meta: {
         path: `/advocates/${a.slug}/`,
-        title: `${a.name}, ${a.designation}`,
+        title: `${a.name}, ${a.designation.split(',')[0]}`,
         description: `${a.name}, ${a.designation.toLowerCase()} at ${firm.name}: confirmed qualifications, professional roles and how to make an enquiry.`,
         ogType: 'profile',
         jsonLd: [personLd(a), breadcrumbLd(crumbs(['Advocates', '/advocates/'], [a.name, `/advocates/${a.slug}/`]))],

@@ -1,6 +1,6 @@
 import { advocates } from '../content/advocates.js';
 import { firm } from '../content/firm.js';
-import { practiceAreas } from '../content/practiceAreas.js';
+import { otherPracticeAreas, practiceAreas } from '../content/practiceAreas.js';
 import { isPending } from './pending.js';
 import { absoluteUrl } from './siteEnv.js';
 
@@ -19,23 +19,30 @@ export function legalServiceLd() {
     name: firm.name,
     url: absoluteUrl('/'),
     description: firm.summary,
-    logo: absoluteUrl('/favicon.svg'),
+    logo: absoluteUrl('/logo/logo-square-light.png'),
     image: absoluteUrl('/og-image.png'),
-    knowsAbout: ['Matrimonial law', 'Family law', 'Divorce', 'Maintenance', 'Child custody', 'Customs law', 'Customs appeals'],
+    knowsAbout: ['Matrimonial law', 'Family law', 'Divorce', 'Maintenance', 'Child custody', 'Customs law', 'Customs appeals', ...otherPracticeAreas.map((p) => p.title)],
     // The advocates' names and designation are shown on the page; nothing unverified is added here.
-    employee: advocates.map((a) => ({ '@type': 'Person', name: a.name, jobTitle: a.designation })),
+    employee: advocates.map((a) => ({ '@type': 'Person', name: a.name, jobTitle: a.designation, url: absoluteUrl(`/advocates/${a.slug}/`) })),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Practice areas',
-      itemListElement: practiceAreas.map((p) => ({
-        '@type': 'Offer',
-        itemOffered: { '@type': 'Service', name: p.title, url: absoluteUrl(p.path) },
-      })),
+      itemListElement: [
+        ...practiceAreas.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.title, url: absoluteUrl(p.path) } })),
+        ...otherPracticeAreas.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.title, description: p.summary } })),
+      ],
     },
-    telephone: known(firm.phone),
-    email: known(firm.email),
-    address: known(firm.address),
-    areaServed: known(firm.serviceArea),
+    telephone: firm.phone.value,
+    email: firm.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: firm.address.streetAddress,
+      addressLocality: firm.address.locality,
+      addressRegion: firm.address.region,
+      postalCode: firm.address.postalCode,
+      addressCountry: firm.address.country,
+    },
+    areaServed: { '@type': 'City', name: 'Delhi' },
   };
 }
 
@@ -72,7 +79,7 @@ export function webPageLd({ path, title, description, review }) {
     isPartOf: { '@type': 'WebSite', url: absoluteUrl('/') },
     publisher: { '@id': ORG_ID() },
     lastReviewed: known(review?.reviewedOn),
-    reviewedBy: reviewer ? { '@type': 'Person', name: reviewer } : undefined,
+    reviewedBy: reviewer ? (reviewer === firm.name ? { '@id': ORG_ID() } : { '@type': 'Person', name: reviewer }) : undefined,
   };
 }
 
@@ -95,6 +102,9 @@ export function personLd(advocate) {
     name: advocate.name,
     jobTitle: advocate.designation,
     url: absoluteUrl(`/advocates/${advocate.slug}/`),
+    telephone: advocate.phone?.approved ? advocate.phone.value : undefined,
+    email: advocate.email?.approved ? advocate.email.value : undefined,
+    image: advocate.portrait ? absoluteUrl(advocate.portrait.src) : undefined,
     worksFor: { '@id': ORG_ID() },
   };
 }
@@ -109,7 +119,7 @@ export function serviceLd(area) {
     description: area.description,
     url: absoluteUrl(area.path),
     provider: { '@id': ORG_ID() },
-    areaServed: known(firm.serviceArea) ?? { '@type': 'Country', name: 'India' },
+    areaServed: { '@type': 'City', name: 'Delhi' },
   };
 }
 

@@ -1,17 +1,12 @@
 import { Link } from 'react-router';
 import { ArrowRight } from '../components/Icons.jsx';
 import { JaliArch } from '../components/JaliArch.jsx';
-import { Pending, PendingBlock, PendingTag } from '../components/Pending.jsx';
 import { Reveal } from '../components/Reveal.jsx';
 import { SectionHeading } from '../components/SectionHeading.jsx';
-import { otherPracticeAreas, practiceAreas } from '../content/practiceAreas.js';
-import { isPending } from '../lib/pending.js';
-import { SHOW_PREVIEW } from '../lib/siteEnv.js';
+import { OtherPracticeAreas } from '../components/OtherPracticeAreas.jsx';
+import { practiceAreas } from '../content/practiceAreas.js';
 
 export function PracticeAreas() {
-  const confirmedOthers = otherPracticeAreas.filter((a) => !isPending(a));
-  const showOthers = SHOW_PREVIEW || confirmedOthers.length > 0;
-
   return (
     <section id="practice" aria-labelledby="practice-title" tabIndex={-1} className="scroll-mt-24 bg-ivory outline-none">
       <div className="page-container py-section">
@@ -25,7 +20,7 @@ export function PracticeAreas() {
               <br className="hidden sm:block" /> practised in depth.
             </>
           }
-          intro="Our work is concentrated where we can be most useful: family matters that need care and judgement, and customs proceedings that turn on detail and deadlines."
+          intro="We act in legal matters of every kind. Our priority is family matters that need care and judgement, and customs proceedings that turn on detail and deadlines."
         />
 
         <div className="mt-16 grid gap-5 md:mt-20 lg:grid-cols-2">
@@ -53,7 +48,7 @@ export function PracticeAreas() {
 
                 <div className="relative mt-10">
                   <p className={`flex flex-wrap items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] ${dark ? 'text-gold' : 'text-gold-ink'}`}>
-                    Matters we can discuss <PendingTag value={area.scopeStatus} label="Scope to confirm" />
+                    Matters we can discuss
                   </p>
                   <ul className="mt-4 flex flex-wrap gap-2 text-[0.875rem]">
                     {area.scope.slice(0, 5).map((item) => (
@@ -77,26 +72,7 @@ export function PracticeAreas() {
           })}
         </div>
 
-        {showOthers && (
-          <Reveal className="mt-16 grid gap-8 md:mt-20 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <h3 className="text-h3 text-navy">Other areas of practice</h3>
-              <p className="mt-3 text-[0.9375rem] text-slate">Listed only once confirmed by the advocates.</p>
-            </div>
-            <ul className="glass divide-y divide-stone/70 rounded-[1.75rem] px-6 lg:col-span-8">
-              {(SHOW_PREVIEW ? otherPracticeAreas : confirmedOthers).map((area, i) => (
-                <li key={i} className="flex items-center justify-between gap-6 py-5">
-                  <span className="font-display text-xl text-navy">
-                    <Pending value={area} tag="Unconfirmed" />
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <PendingBlock className="lg:col-span-8 lg:col-start-5">
-              These rows are placeholders. Add only practice areas the advocates actually undertake, with client confirmation.
-            </PendingBlock>
-          </Reveal>
-        )}
+        <OtherPracticeAreas className="mt-20 md:mt-28" />
       </div>
     </section>
   );

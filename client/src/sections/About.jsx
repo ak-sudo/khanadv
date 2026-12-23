@@ -62,7 +62,7 @@ export function About() {
           <Reveal className="lg:col-span-3">
             <h3 className="text-h3 text-navy">How an enquiry works</h3>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-slate">
-              Three steps, with no obligation until terms are agreed. <Pending value={home.approval} tag="Draft" />
+              Three steps, with no obligation until terms are agreed.
             </p>
           </Reveal>
           <ol className="grid gap-10 sm:grid-cols-3 sm:gap-8 lg:col-span-9">

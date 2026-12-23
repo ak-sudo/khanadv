@@ -1,8 +1,8 @@
 import { Link } from 'react-router';
 import { disclaimer } from '../content/legal.js';
+import { imageCredits } from '../content/credits.js';
 import { firm } from '../content/firm.js';
 import { practiceAreas } from '../content/practiceAreas.js';
-import { Pending, PendingTag } from './Pending.jsx';
 import { enquireLink } from './navigation.js';
 import { Wordmark } from './Wordmark.jsx';
 
@@ -31,25 +31,42 @@ export function SiteFooter() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link to="/" aria-label="Home" className="inline-block">
-              <Wordmark tone="light" />
+              <Wordmark tone="light" loading="lazy" />
             </Link>
             <p className="mt-6 max-w-xs text-[0.9375rem] leading-relaxed text-mist">{firm.summary}</p>
             <dl className="mt-8 space-y-3 text-sm">
               <div>
                 <dt className="sr-only">Office address</dt>
-                <dd><Pending value={firm.address} /></dd>
+                <dd>
+                  <address className="not-italic text-ivory/85">
+                    {firm.address.lines.map((l) => (
+                      <span key={l} className="block">
+                        {l}
+                      </span>
+                    ))}
+                  </address>
+                </dd>
               </div>
               <div>
-                <dt className="sr-only">Office hours</dt>
-                <dd><Pending value={firm.hours} /></dd>
+                <dt className="sr-only">Hours</dt>
+                <dd>{firm.hours}</dd>
+                <dd>{firm.enquiryHours}</dd>
               </div>
               <div>
                 <dt className="sr-only">Phone</dt>
-                <dd><Pending value={firm.phone} /></dd>
+                <dd>
+                  <a href={`tel:${firm.phone.value}`} className="text-ivory/90 underline decoration-ivory/30 underline-offset-4 hover:decoration-ivory">
+                    {firm.phone.display}
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt className="sr-only">Email</dt>
-                <dd><Pending value={firm.email} /></dd>
+                <dd>
+                  <a href={`mailto:${firm.email}`} className="break-all text-ivory/90 underline decoration-ivory/30 underline-offset-4 hover:decoration-ivory">
+                    {firm.email}
+                  </a>
+                </dd>
               </div>
             </dl>
           </div>
@@ -83,10 +100,25 @@ export function SiteFooter() {
           </p>
           <div className="mt-8 flex flex-col gap-3 text-[0.8125rem] text-mist sm:flex-row sm:items-center sm:justify-between">
             <p>
-              © {YEAR} {firm.name}. <PendingTag value={firm.nameStatus} label="Working name" />
+              © {YEAR} {firm.name}.
             </p>
             <p>No official, court or bar-association emblem is used or implied on this website.</p>
           </div>
+          <p className="mt-4 text-[0.75rem] leading-relaxed text-mist/80">
+            {imageCredits.map((c) => (
+              <span key={c.source} className="block">
+                {c.use}: “{c.title}” by {c.author},{' '}
+                <a href={c.source} rel="noopener" className="underline decoration-ivory/30 underline-offset-2 hover:decoration-ivory">
+                  Wikimedia Commons
+                </a>
+                ,{' '}
+                <a href={c.licenceUrl} rel="license noopener" className="underline decoration-ivory/30 underline-offset-2 hover:decoration-ivory">
+                  {c.licence}
+                </a>
+                . {c.changes}
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </footer>

@@ -26,4 +26,5 @@ export const AUDIT_LABELS = {
   'enquiry.viewed': 'Viewed enquiry',
   'enquiry.status_changed': 'Changed status',
   'enquiry.note_added': 'Added note',
+  'retention.purged': 'Deleted expired enquiries',
 };

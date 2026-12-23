@@ -1,5 +1,4 @@
 import { JaliArch } from '../components/JaliArch.jsx';
-import { PendingTag } from '../components/Pending.jsx';
 import { Reveal } from '../components/Reveal.jsx';
 import { SectionHeading } from '../components/SectionHeading.jsx';
 import { home } from '../content/home.js';
@@ -17,8 +16,7 @@ export function Approach() {
           title="What you can expect from us."
           intro={
             <>
-              Legal problems are stressful enough. These are the standards we hold ourselves to with every client.{' '}
-              <PendingTag value={home.approval} label="Draft copy" />
+              Legal problems are stressful enough. These are the standards we hold ourselves to with every client.
             </>
           }
         />

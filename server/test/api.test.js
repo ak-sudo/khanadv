@@ -285,3 +285,25 @@ describe('brute force protection', () => {
     assert.equal(last.status, 429);
   });
 });
+
+describe('retention', () => {
+  test('deletes enquiries closed longer ago than RETENTION_DAYS, with their notes, and keeps open ones', async () => {
+    const { purgeExpiredEnquiries } = await import('../src/services/retention.service.js');
+    const { EnquiryNote } = await import('../src/models/EnquiryNote.js');
+    const old = new Date(Date.now() - 400 * 86_400_000);
+    const base = { name: 'Retention Test', phone: '+919800000000', category: 'civil', message: 'An enquiry used to test the retention purge job.', consentAt: old };
+    const [closedOld, openOld, closedRecent] = await Enquiry.create([
+      { ...base, reference: 'RET-CLOSED-OLD', status: 'closed', statusChangedAt: old },
+      { ...base, reference: 'RET-OPEN-OLD', status: 'in_review', statusChangedAt: old },
+      { ...base, reference: 'RET-CLOSED-NEW', status: 'closed', statusChangedAt: new Date() },
+    ]);
+    await EnquiryNote.create({ enquiryId: closedOld._id, body: 'note', authorId: closedOld._id, authorName: 'Test' });
+
+    assert.equal(await purgeExpiredEnquiries(), 1);
+    assert.equal(await Enquiry.exists({ _id: closedOld._id }), null);
+    assert.equal(await EnquiryNote.countDocuments({ enquiryId: closedOld._id }), 0);
+    assert.ok(await Enquiry.exists({ _id: openOld._id }));
+    assert.ok(await Enquiry.exists({ _id: closedRecent._id }));
+    assert.ok(await AuditLog.exists({ action: 'retention.purged' }));
+  });
+});

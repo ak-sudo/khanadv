@@ -1,8 +1,6 @@
 import { Link } from 'react-router';
-import { isPending } from '../lib/pending.js';
 import { SHOW_PREVIEW } from '../lib/siteEnv.js';
 import { ArrowRight, Mail, Phone } from './Icons.jsx';
-import { Pending, PendingTag } from './Pending.jsx';
 
 /** True when an advocate profile page is generated (always in previews; in production only when verified). */
 export const hasProfilePage = (a) => SHOW_PREVIEW || a.verified;
@@ -22,7 +20,7 @@ export function Portrait({ advocate, sizes = '(min-width: 1024px) 22vw, (min-wid
           src={p.src}
           width={p.width}
           height={p.height}
-          alt={`Portrait of ${advocate.name}`}
+          alt={`Portrait of ${advocate.name}, ${advocate.designation}`}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           className="aspect-[4/5] w-full rounded-[1.75rem] object-cover"
@@ -85,21 +83,20 @@ export function AdvocateCard({ advocate, headingLevel: H = 'h3' }) {
         <dl className="mt-4 space-y-2 text-[0.9375rem] text-slate">
           <div>
             <dt className="sr-only">Qualifications</dt>
-            <dd className="flex flex-wrap items-center gap-2">
-              {advocate.qualifications.length ? advocate.qualifications.join(', ') : <Pending value={advocate.qualificationStatus} />}
-              {advocate.qualifications.length > 0 && <PendingTag value={advocate.qualificationStatus} label="Verify" />}
-            </dd>
+            <dd>{advocate.qualifications.join(' · ')}</dd>
           </div>
-          {advocate.roles
-            .filter((role) => SHOW_PREVIEW || !isPending(role.status))
-            .map((role) => (
-              <div key={role.title}>
-                <dt className="sr-only">Professional role</dt>
-                <dd className="flex flex-wrap items-center gap-2">
-                  {role.title} <PendingTag value={role.status} label="Verify" />
-                </dd>
-              </div>
-            ))}
+          {advocate.memberships.map((m) => (
+            <div key={m}>
+              <dt className="sr-only">Member</dt>
+              <dd>Member: {m}</dd>
+            </div>
+          ))}
+          {advocate.roles.map((role) => (
+            <div key={role}>
+              <dt className="sr-only">Professional role</dt>
+              <dd>{role}</dd>
+            </div>
+          ))}
         </dl>
         <AdvocateContacts advocate={advocate} className="mt-5" />
         {hasProfilePage(advocate) && (

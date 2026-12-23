@@ -16,11 +16,14 @@ const shot = (page, name) => page.screenshot({ path: path.join(shots, `e2e-${nam
 const step = (msg) => console.log(`✔ ${msg}`);
 
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
+// The Bar Council of India notice is checked separately; accept it up front here.
+const acceptNotice = (ctx) => ctx.addInitScript(() => window.localStorage.setItem('kbla-bci-disclaimer-accepted-v1', 'yes'));
 const errors = [];
 const watch = (page) => page.on('pageerror', (e) => errors.push(e.message));
 
 // 1. Unauthenticated access to the dashboard redirects to sign-in.
 const admin = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+await acceptNotice(admin);
 const ap = await admin.newPage();
 watch(ap);
 await ap.goto(`${base}/admin/`);
@@ -41,6 +44,7 @@ step('admin signed in and the live socket connected');
 
 // 3. A visitor submits the enquiry form from the hero CTA.
 const visitor = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+await acceptNotice(visitor);
 const vp = await visitor.newPage();
 watch(vp);
 await vp.goto(`${base}/`);

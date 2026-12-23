@@ -1,0 +1,31 @@
+# Render Blueprint for the API (Render → New → Blueprint, or match these settings on the existing service).
+# The repository is an npm workspace: install from the REPOSITORY ROOT. If the service's Root Directory is
+# set to "server", npm cannot see the shared workspace and fails with
+# "404 Not Found - GET https://registry.npmjs.org/@lawfirm%2fshared".
+services:
+  - type: web
+    name: khanadvocate
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: MONGODB_URI
+        sync: false # set in the dashboard: MongoDB Atlas URI with TLS and a least-privilege user
+      - key: CLIENT_ORIGINS
+        value: https://khanbiswaslegalassociates.netlify.app # exact site origin, no trailing slash; add the firm's own domain here later
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: strict
+      - key: TRUST_PROXY
+        value: "2" # Netlify proxy + Render load balancer
+      - key: LOG_LEVEL
+        value: info
+      - key: RETENTION_DAYS
+        value: "180"

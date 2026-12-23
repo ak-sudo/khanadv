@@ -55,13 +55,16 @@ function htmlPolicies(env) {
           const api = new URL(env.VITE_API_BASE_URL);
           connect.push(api.origin, `${api.protocol === 'https:' ? 'wss:' : 'ws:'}//${api.host}`);
         }
+        // Google's website translator, loaded only when a visitor picks a language (src/lib/translate.js).
+        const gt = 'https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com';
         const csp = [
           "default-src 'self'",
-          "script-src 'self'",
-          "style-src 'self' 'unsafe-inline'",
-          "img-src 'self' data:",
+          `script-src 'self' ${gt}`,
+          `style-src 'self' 'unsafe-inline' ${gt}`,
+          `img-src 'self' data: ${gt} https://www.google.com https://fonts.gstatic.com`,
           "font-src 'self'",
-          `connect-src ${connect.join(' ')}`,
+          `connect-src ${connect.join(' ')} ${gt}`,
+          `frame-src 'self' ${gt}`,
           "form-action 'self'",
           "base-uri 'self'",
           "object-src 'none'",

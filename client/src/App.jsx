@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Outlet, Route, Routes } from 'react-router';
+import { BarCouncilNotice } from './components/BarCouncilNotice.jsx';
 import { PreviewBanner } from './components/PreviewBanner.jsx';
 import { RouteEffects, RouteMeta } from './components/RouteEffects.jsx';
 import { SiteFooter } from './components/SiteFooter.jsx';
@@ -26,6 +27,7 @@ function PublicLayout() {
       </main>
       <SiteFooter />
       <RouteEffects />
+      <BarCouncilNotice />
     </>
   );
 }

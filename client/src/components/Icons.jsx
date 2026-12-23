@@ -76,3 +76,9 @@ export const Lock = ({ size = 14, className = '' }) => (
     <path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2" />
   </svg>
 );
+export const Globe = ({ size = 18, className = '' }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" className={className} {...base}>
+    <circle cx="8" cy="8" r="6.25" />
+    <path d="M1.75 8h12.5M8 1.75c1.7 1.8 2.5 3.9 2.5 6.25S9.7 12.45 8 14.25C6.3 12.45 5.5 10.35 5.5 8S6.3 3.55 8 1.75z" />
+  </svg>
+);

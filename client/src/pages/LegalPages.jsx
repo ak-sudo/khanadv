@@ -1,5 +1,5 @@
 import { PageHeader } from '../components/PageHeader.jsx';
-import { Pending, PendingBlock } from '../components/Pending.jsx';
+import { Pending } from '../components/Pending.jsx';
 import { firm } from '../content/firm.js';
 import { disclaimer, privacyNotice } from '../content/legal.js';
 
@@ -28,7 +28,6 @@ export function PrivacyPage() {
         </p>
       </PageHeader>
       <Prose>
-        <PendingBlock value={privacyNotice.approval} className="mb-12" />
         {privacyNotice.sections.map((s) => (
           <section key={s.heading} className="mb-12">
             <h2 className="text-h3 text-navy">{s.heading}</h2>
@@ -42,14 +41,17 @@ export function PrivacyPage() {
         <section className="mb-12">
           <h2 className="text-h3 text-navy">How long we keep it</h2>
           <p className="mt-4">
-            Enquiries are kept for <Pending value={privacyNotice.retention} /> after they are closed, and are then deleted, unless the firm is
-            required to keep them for longer.
+            {privacyNotice.retention}
           </p>
         </section>
         <section>
           <h2 className="text-h3 text-navy">Contact for privacy requests</h2>
           <p className="mt-4">
-            <Pending value={firm.privacyContact} />
+            Email{' '}
+            <a href={`mailto:${firm.privacyContact}`} className="text-navy underline underline-offset-4">
+              {firm.privacyContact}
+            </a>{' '}
+            with “Privacy request” in the subject line, or write to us at {firm.address.lines.join(', ')}.
           </p>
         </section>
       </Prose>
@@ -69,7 +71,6 @@ export function DisclaimerPage() {
         title="Disclaimer"
       />
       <Prose>
-        <PendingBlock value={disclaimer.approval} className="mb-12" />
         <div className="prose-legal">
           {disclaimer.paragraphs.map((p, i) => (
             <p key={i}>{p}</p>

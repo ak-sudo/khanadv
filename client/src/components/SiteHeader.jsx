@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { ArrowRight, Close, Menu } from './Icons.jsx';
 import { enquireLink, primaryNav } from './navigation.js';
+import { LanguageSwitcher } from './LanguageSwitcher.jsx';
 import { Wordmark } from './Wordmark.jsx';
 
 export function SiteHeader() {
@@ -70,19 +71,20 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 xs:gap-2">
+          <LanguageSwitcher />
           <Link to={enquireLink} className="btn btn-primary hidden min-h-11 px-5 text-sm sm:inline-flex">
             Request a consultation
           </Link>
           <button
             ref={menuButton}
             type="button"
-            className="relative z-10 inline-flex h-11 items-center gap-2 rounded-full bg-white/70 px-4 text-sm font-medium text-navy ring-1 ring-white lg:hidden"
+            className="relative z-10 inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-white/70 px-3 text-sm xs:px-4 font-medium text-navy ring-1 ring-white lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
-            <span>{open ? 'Close' : 'Menu'}</span>
+            <span className="sr-only xs:not-sr-only">{open ? 'Close' : 'Menu'}</span>
             {open ? <Close size={18} /> : <Menu size={18} />}
           </button>
         </div>

@@ -9,7 +9,7 @@ export function PreviewBanner() {
       <div className="page-container flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
         <p>
           <span className="mr-2 font-semibold uppercase tracking-[0.14em] text-gold">{SITE_ENV} preview</span>
-          Not for publication. Working name, placeholders and demo content are marked and await client verification.
+          Not for publication. Items still awaiting client confirmation are marked.
         </p>
         <Link to="/preview/verification/" className="underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory">
           Verification checklist

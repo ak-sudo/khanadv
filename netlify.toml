@@ -1,12 +1,35 @@
+# The live site is the PRODUCTION build: indexable, canonical URLs on the real origin, and it fails
+# if any unverified placeholder content remains. Deploy previews and branch deploys use the staging
+# build, which is marked noindex so search engines never index a preview.
 [build]
-  command = "npm run build"
+  command = "npm run build:production"
   publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # Canonical origin for canonical tags, Open Graph tags, the sitemap and structured data.
+  # Change this when the firm moves to its own domain.
+  VITE_SITE_URL = "https://khanbiswaslegalassociates.netlify.app"
+
+[context.deploy-preview]
+  command = "npm run build:staging"
+
+[context.branch-deploy]
+  command = "npm run build:staging"
 
 # Proxy API requests to the Render backend on the same origin so HTTP-only
 # SameSite=Strict session cookies work without cross-site cookie blocking.
 [[redirects]]
   from = "/api/*"
   to = "https://khanadvocate.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Real-time admin notifications. Netlify proxies cannot carry WebSockets, so Socket.IO falls back to
+# HTTP long-polling through this rule, which keeps the session cookie same-origin.
+[[redirects]]
+  from = "/socket.io/*"
+  to = "https://khanadvocate.onrender.com/socket.io/:splat"
   status = 200
   force = true
 

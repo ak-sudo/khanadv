@@ -3,7 +3,6 @@ import { CtaBand } from '../components/CtaBand.jsx';
 import { FaqList } from '../components/FaqList.jsx';
 import { Alert, ArrowRight, ArrowUpRight } from '../components/Icons.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
-import { PendingTag } from '../components/Pending.jsx';
 import { ReviewLine } from '../components/ReviewLine.jsx';
 import { faqsByCategory } from '../content/faqs.js';
 import { practiceAreaBySlug, practiceAreas } from '../content/practiceAreas.js';
@@ -87,7 +86,7 @@ export default function PracticeAreaPage({ slug }) {
 
             <section aria-labelledby="scope-title" className="glass mt-14 rounded-[1.75rem] p-7 sm:p-9">
               <h2 id="scope-title" className="flex flex-wrap items-center gap-3 text-h3 text-navy">
-                Matters we can discuss <PendingTag value={area.scopeStatus} label="Scope to confirm" />
+                Matters we can discuss
               </h2>
               <ul className="mt-6 grid gap-x-10 sm:grid-cols-2">
                 {area.scope.map((item) => (

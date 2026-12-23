@@ -32,7 +32,8 @@ describe('prerendered HTML', { skip: !hasBuild && 'no client/dist build' }, () =
     for (const file of pages) {
       const html = read(file);
       const url = urlOf(file);
-      assert.ok(/<div id="root"><(header|section|a|div)/.test(html), `${url} has prerendered content`);
+      // React may hoist image preload hints to the start of the root; the page markup follows them.
+      assert.ok(/<div id="root">(?:<link rel="preload"[^>]*\/>)*<(header|section|a|div)/.test(html), `${url} has prerendered content`);
       assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, `${url} has exactly one h1`);
       const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
       assert.ok(title, `${url} has a title`);
@@ -93,7 +94,7 @@ describe('prerendered HTML', { skip: !hasBuild && 'no client/dist build' }, () =
     for (const file of pages) {
       const html = read(file);
       for (const [, href] of html.matchAll(/href="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
-        if (href.startsWith('/assets/') || /\.(svg|png|webp|xml|txt|woff2|webmanifest)$/.test(href)) {
+        if (href.startsWith('/assets/') || /\.(svg|png|webp|ico|xml|txt|woff2|webmanifest)$/.test(href)) {
           if (!existsSync(path.join(dist, href))) missing.push(`${urlOf(file)} -> ${href}`);
           continue;
         }

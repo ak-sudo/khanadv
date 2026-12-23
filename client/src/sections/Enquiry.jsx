@@ -2,7 +2,6 @@ import { CONTACT_METHODS, ENQUIRY_CATEGORIES, ENQUIRY_LIMITS, validateEnquiryInp
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import { Alert, ArrowRight, Check } from '../components/Icons.jsx';
-import { Pending } from '../components/Pending.jsx';
 import { Reveal } from '../components/Reveal.jsx';
 import { firm } from '../content/firm.js';
 import { API_BASE } from '../lib/siteEnv.js';
@@ -48,7 +47,21 @@ export function EnquirySection() {
             <div>
               <h3 className="font-sans text-sm font-semibold text-ivory">Prefer to speak to us?</h3>
               <p className="mt-2 text-[0.9375rem] text-mist">
-                <Pending value={firm.phone} />
+                Call{' '}
+                <a href={`tel:${firm.phone.value}`} className="text-ivory underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory">
+                  {firm.phone.display}
+                </a>{' '}
+                or email{' '}
+                <a href={`mailto:${firm.email}`} className="break-all text-ivory underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory">
+                  {firm.email}
+                </a>
+                . {firm.hours}.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-sans text-sm font-semibold text-ivory">When we reply</h3>
+              <p className="mt-2 text-[0.9375rem] text-mist">
+                {firm.enquiryHours} {firm.responseTime}
               </p>
             </div>
           </div>

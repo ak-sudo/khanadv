@@ -19,7 +19,9 @@ const safeJson = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
 /** @param {PageMeta} meta */
 export function resolveMeta(meta) {
-  const fullTitle = meta.path === '/' ? meta.title : `${meta.title} | ${firm.name}`;
+  // Append the firm name when it still fits in a search result (about 65 characters).
+  const branded = `${meta.title} | ${firm.name}`;
+  const fullTitle = meta.path === '/' || branded.length > 65 ? meta.title : branded;
   // Development and staging are never indexed (AGENTS.md §8).
   // Full-length snippets let search and answer engines quote complete answers.
   const robots = !IS_PRODUCTION || meta.noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large';

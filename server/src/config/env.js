@@ -33,7 +33,7 @@ const schema = z.object({
   LOGIN_LOCKOUT_MINUTES: int(15, 1),
   API_RATE_LIMIT_MAX: int(600, 1),
 
-  RETENTION_DAYS: int(365, 30),
+  RETENTION_DAYS: int(180, 30),
   SERVE_CLIENT_DIR: z.string().optional(),
 });
 

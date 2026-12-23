@@ -1,12 +1,12 @@
-import { SHOW_PREVIEW } from '../lib/siteEnv.js';
 import { About } from '../sections/About.jsx';
 import { Advocates } from '../sections/Advocates.jsx';
 import { Approach } from '../sections/Approach.jsx';
-import { DemoTestimonials } from '../sections/DemoTestimonials.jsx';
+import { Gallery } from '../sections/Gallery.jsx';
 import { EnquirySection } from '../sections/Enquiry.jsx';
 import { FaqPreview } from '../sections/FaqPreview.jsx';
 import { Hero } from '../sections/Hero.jsx';
 import { PracticeAreas } from '../sections/PracticeAreas.jsx';
+import { Testimonials } from '../sections/Testimonials.jsx';
 
 export default function HomePage() {
   return (
@@ -16,7 +16,8 @@ export default function HomePage() {
       <PracticeAreas />
       <Advocates />
       <Approach />
-      {SHOW_PREVIEW && <DemoTestimonials />}
+      <Testimonials />
+      <Gallery />
       <FaqPreview />
       <EnquirySection />
     </>

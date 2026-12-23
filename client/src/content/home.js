@@ -1,13 +1,11 @@
-import { pending } from '../lib/pending.js';
-
-/** Copy for the homepage. Statements about the firm's approach need advocate approval. */
+/** Copy for the homepage, approved by the client (23 Dec 2026). */
 export const home = {
-  approval: pending('Homepage copy is draft wording and needs approval by the responsible advocate.', 'Draft copy'),
+  // Homepage wording approved by the client on 23 Dec 2026.
   hero: {
     eyebrow: 'Matrimonial & family  ·  Customs',
     h1: 'Matrimonial, family and customs advocates',
     headline: ['Clear legal guidance.', 'Focused representation.'],
-    lead: 'An advocate-led practice for people and businesses facing family breakdown or customs proceedings. We explain your position plainly, prepare carefully, and act with discretion.',
+    lead: 'An advocate-led practice in New Delhi for people and businesses facing family breakdown, customs proceedings or any other legal concern. We explain your position plainly, prepare carefully, and act with discretion.',
   },
   about: {
     statement: [
@@ -17,15 +15,11 @@ export const home = {
     body: [
       'Our advocates take time to understand the facts before giving a view, explain the procedure and the risks in plain language, and keep you informed as the matter progresses.',
       'We would rather tell you early what a case can and cannot achieve than promise an outcome no advocate can guarantee.',
+      'Matrimonial and customs work is our priority, but we act in legal matters of every kind, from the District Courts to the High Court of Delhi and the Supreme Court of India.',
     ],
   },
-  // Counters may only show verified, documented figures (AGENTS.md §4). None are verified yet.
-  stats: [
-    { label: 'Years of combined practice', value: pending('Verified total years of practice, with evidence.', 'XX') },
-    { label: 'Matters advised on', value: pending('Documented count of matters, if the client wishes to publish one.', 'XX') },
-    { label: 'Principal practice areas', value: pending('Confirm the final list of practice areas.', 'XX') },
-    { label: 'Courts & tribunals of practice', value: pending('Courts and tribunals where the advocates are entitled to and do appear.', 'XX') },
-  ],
+  // No firm statistics are published (client decision, 23 Dec 2026). Add only verified, documented figures.
+  stats: [],
   process: [
     {
       title: 'Send a short enquiry',

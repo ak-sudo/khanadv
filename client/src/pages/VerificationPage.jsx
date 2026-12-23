@@ -1,17 +1,17 @@
 import { PageHeader } from '../components/PageHeader.jsx';
-import { advocates, fourthAdvocate } from '../content/advocates.js';
+import { advocates } from '../content/advocates.js';
 import { clientChecklist } from '../content/checklist.js';
 import { faqReview } from '../content/faqs.js';
 import { glossaryReview } from '../content/glossary.js';
 import { firm } from '../content/firm.js';
 import { home } from '../content/home.js';
 import { disclaimer, privacyNotice } from '../content/legal.js';
-import { otherPracticeAreas, practiceAreas } from '../content/practiceAreas.js';
+import { practiceAreas } from '../content/practiceAreas.js';
 import { collectPending } from '../lib/collectPending.js';
 
 /** PREVIEW ONLY: every unverified item in the content files, for client review. Never built for production. */
 export default function VerificationPage() {
-  const items = collectPending({ firm, home, advocates, fourthAdvocate, practiceAreas, otherPracticeAreas, faqReview, glossaryReview, disclaimer, privacyNotice });
+  const items = collectPending({ firm, home, advocates, practiceAreas, faqReview, glossaryReview, disclaimer, privacyNotice });
   return (
     <>
       <PageHeader
@@ -27,13 +27,24 @@ export default function VerificationPage() {
         <div className="page-container grid gap-16 py-16 md:py-24 lg:grid-cols-12">
           <section aria-labelledby="client-confirmations" className="lg:col-span-5">
             <h2 id="client-confirmations" className="text-h3 text-navy">
-              Client confirmations
+              Client confirmations ({clientChecklist.filter((c) => c.done).length} of {clientChecklist.length} done)
             </h2>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-6 space-y-4">
               {clientChecklist.map((c) => (
-                <li key={c} className="flex gap-3 text-[0.9375rem] text-charcoal">
-                  <span aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 border border-stone-dark bg-white" />
-                  {c}
+                <li key={c.item} className="flex min-w-0 gap-3 text-[0.9375rem]">
+                  <span
+                    aria-hidden="true"
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-xs ${c.done ? 'border-success bg-success text-white' : 'border-warning bg-white text-warning'}`}
+                  >
+                    {c.done ? '✓' : '!'}
+                  </span>
+                  <span>
+                    <span className="font-medium text-charcoal">
+                      {c.item}
+                      <span className="sr-only">{c.done ? ' (done)' : ' (open)'}</span>
+                    </span>
+                    <span className="mt-0.5 block break-words text-slate">{c.note}</span>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -46,7 +57,7 @@ export default function VerificationPage() {
               {items.map((item) => (
                 <li key={item.path} className="py-4">
                   <p className="font-mono text-xs text-slate">{item.path}</p>
-                  <p className="mt-1 text-[0.9375rem] text-charcoal">{item.note}</p>
+                  <p className="mt-1 break-words text-[0.9375rem] text-charcoal">{item.note}</p>
                 </li>
               ))}
             </ol>

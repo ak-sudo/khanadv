@@ -1,0 +1,180 @@
+{
+  "_readme": "One entry per photo in this folder. alt: what the photo shows, for screen readers and search. caption: optional text shown under it. show: whether it appears in the homepage gallery. advocate: set to tanveer-ahmed-khan, salman-khan or keshav-biswas to use the photo as that advocate's profile portrait Portraits are shown at 4:5. crop removes fractions from each edge: { top, bottom, left, right } (e.g. bottom: 0.12 removes a camera watermark). After editing, run: node scripts/gallery.mjs",
+  "photos": [
+    {
+      "file": "Tanveer.jpeg",
+      "alt": "Tanveer Ahmed Khan, advocate, in a dark suit and red tie",
+      "caption": "",
+      "show": false,
+      "advocate": "tanveer-ahmed-khan",
+      "crop": {
+        "top": 0.125,
+        "bottom": 0.042
+      }
+    },
+    {
+      "file": "salman.jpeg",
+      "alt": "Salman Khan, advocate, in court robes",
+      "caption": "",
+      "show": false,
+      "advocate": "salman-khan",
+      "crop": {
+        "top": 0.392,
+        "bottom": 0.0747,
+        "left": 0.302,
+        "right": 0.3777
+      },
+      "_note": "Cropped below the signage so the court emblem is not shown.",
+      "filter": "brightness(1.14) contrast(1.1) saturate(1.08)"
+    },
+    {
+      "file": "keshav.jpeg",
+      "alt": "Keshav Biswas, advocate, in court robes in front of law books",
+      "caption": "",
+      "show": false,
+      "advocate": "keshav-biswas",
+      "crop": {
+        "bottom": 0.019
+      }
+    },
+    {
+      "file": "WhatsApp Image 2026-12-18 at 10.26.58 PM (2).jpeg",
+      "alt": "Advocates in court robes walking outside the Supreme Court of India, New Delhi",
+      "caption": "",
+      "show": true,
+      "advocate": null,
+      "crop": {
+        "bottom": 0.12
+      }
+    },
+    {
+      "file": "WhatsApp Image 2026-12-18 at 10.26.58 PM (3).jpeg",
+      "alt": "Advocates in court robes in front of the Supreme Court of India, New Delhi",
+      "caption": "",
+      "show": true,
+      "advocate": null,
+      "crop": {
+        "bottom": 0.12
+      }
+    },
+    {
+      "file": "WhatsApp Image 2026-12-18 at 10.26.58 PM (4).jpeg",
+      "alt": "Advocates celebrating together in a chamber",
+      "caption": "",
+      "show": true,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-18 at 10.26.58 PM (5).jpeg",
+      "alt": "Advocates holding a framed portrait in front of a statue",
+      "caption": "",
+      "show": false,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-18 at 10.26.58 PM (6).jpeg",
+      "alt": "Collage of two photographs taken in an office",
+      "caption": "",
+      "show": false,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-18 at 10.26.58 PM (7).jpeg",
+      "alt": "Two advocates seated in a chamber",
+      "caption": "",
+      "show": false,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-18 at 10.26.58 PM (8).jpeg",
+      "alt": "Members of the team standing around a meeting table in the office",
+      "caption": "",
+      "show": true,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-18 at 10.26.58 PM.jpeg",
+      "alt": "A group of advocates and colleagues on the steps outside a court complex",
+      "caption": "",
+      "show": true,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM (1).jpeg",
+      "alt": "Advocates at a public function",
+      "caption": "",
+      "show": false,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM (11).jpeg",
+      "alt": "Portrait of a senior advocate in a dark suit",
+      "caption": "",
+      "show": false,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM (12).jpeg",
+      "alt": "Full-length portrait of a senior advocate in a dark suit",
+      "caption": "",
+      "show": false,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM (2).jpeg",
+      "alt": "Advocates outside a heritage court building",
+      "caption": "",
+      "show": true,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM (4).jpeg",
+      "alt": "Two advocates seated in a law library",
+      "caption": "",
+      "show": false,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM (5).jpeg",
+      "alt": "Two advocates seated in a law library lined with law reports",
+      "caption": "",
+      "show": true,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM (6).jpeg",
+      "alt": "Advocates and colleagues in a conference room",
+      "caption": "",
+      "show": false,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM (7).jpeg",
+      "alt": "Advocates and colleagues standing in a conference room",
+      "caption": "",
+      "show": true,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM (8).jpeg",
+      "alt": "Advocates in court robes standing outside a court",
+      "caption": "",
+      "show": true,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM (9).jpeg",
+      "alt": "Three advocates standing outside a court",
+      "caption": "",
+      "show": true,
+      "advocate": null
+    },
+    {
+      "file": "WhatsApp Image 2026-12-22 at 11.40.25 AM.jpeg",
+      "alt": "Advocates in court robes inside a court building",
+      "caption": "",
+      "show": true,
+      "advocate": null
+    }
+  ]
+}

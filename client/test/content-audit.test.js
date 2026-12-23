@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { demoTestimonials } from '../src/content/testimonials.demo.js';
 import { collectUnverified, FORBIDDEN } from '../scripts/content-audit.mjs';
 
 const forbidden = (text) => FORBIDDEN.some((re) => re.test(text));
 
-test('demo testimonials are always caught by the production output scan', () => {
-  for (const t of demoTestimonials) assert.ok(forbidden(t.quote), t.id);
+test('the old demo-review wording is still caught by the production output scan', () => {
+  assert.ok(forbidden('Demo review. This placeholder shows how a comment would appear.'));
 });
 
 test('superlatives and placeholders are caught', () => {
@@ -19,10 +18,7 @@ test('ordinary legal citations are not false positives', () => {
   for (const s of ['Act No. 15 of 1962', 'section 129E', 'No. 10 of 2023']) assert.equal(forbidden(s), false, s);
 });
 
-test('unverified content is reported, including the missing fourth advocate and stats', async () => {
+test('all client content is confirmed, so the production build is not blocked', async () => {
   const { blocking } = await collectUnverified();
-  const paths = blocking.map((i) => i.path);
-  assert.ok(paths.includes('fourthAdvocate'));
-  assert.ok(paths.some((p) => p.startsWith('home.stats')));
-  assert.ok(paths.some((p) => p.includes('review.reviewedBy')));
+  assert.deepEqual(blocking.map((i) => i.path), []);
 });

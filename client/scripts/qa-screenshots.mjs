@@ -15,6 +15,8 @@ await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 for (const width of widths) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: process.env.REDUCED ? 'reduce' : 'no-preference' });
+  // Pre-accept the Bar Council of India notice unless SHOW_NOTICE is set.
+  if (!process.env.SHOW_NOTICE) await context.addInitScript(() => window.localStorage.setItem('kbla-bci-disclaimer-accepted-v1', 'yes'));
   const page = await context.newPage();
   const problems = [];
   page.on('console', (m) => m.type() === 'error' && problems.push(`console: ${m.text()}`));

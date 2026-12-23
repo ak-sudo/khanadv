@@ -1,11 +1,7 @@
-import { pending } from '../lib/pending.js';
-
 const INDIA_CODE = { label: 'India Code: official repository of central Acts', url: 'https://www.indiacode.nic.in/' };
 
-const reviewPending = (area) => ({
-  reviewedBy: pending(`A qualified advocate must review the ${area} page and be named as reviewer.`, 'Reviewer to be named'),
-  reviewedOn: pending(`Date of the advocate's review of the ${area} page.`, 'Review date pending'),
-});
+/** Draft guides accepted by the firm on 23 Dec 2026. Name an individual advocate here if preferred. */
+export const FIRM_REVIEW = { reviewedBy: 'Khan Biswas Legal Associates', reviewedOn: '2026-12-23' };
 
 /**
  * Practice-area pages. Legal explanations are general information drafted for advocate review;
@@ -35,7 +31,6 @@ export const practiceAreas = [
       'Protection, residence and monetary orders in domestic violence cases',
       'Mediated and negotiated settlements',
     ],
-    scopeStatus: pending('Confirm that the advocates undertake each listed type of matrimonial and family work.', 'Scope to be confirmed'),
     // Direct, citable answers for readers and answer engines. Each restates a section below.
     keyPoints: [
       'The law that applies depends on the religion of the spouses and how the marriage was solemnised.',
@@ -112,7 +107,7 @@ export const practiceAreas = [
     ],
     faqCategory: 'matrimonial',
     enquiryCategory: 'matrimonial',
-    review: reviewPending('matrimonial'),
+    review: FIRM_REVIEW,
   },
   {
     slug: 'customs-law',
@@ -137,7 +132,6 @@ export const practiceAreas = [
       'Penalties and redemption fines',
       'Appeals before the Commissioner (Appeals) and CESTAT',
     ],
-    scopeStatus: pending('Confirm that the advocates undertake each listed type of customs work.', 'Scope to be confirmed'),
     keyPoints: [
       'Most customs disputes begin with a show cause notice under section 28 or section 124 of the Customs Act, 1962.',
       'An appeal to the Commissioner (Appeals) is generally due within sixty days; a further appeal to CESTAT within three months.',
@@ -199,15 +193,65 @@ export const practiceAreas = [
     ],
     faqCategory: 'customs',
     enquiryCategory: 'customs',
-    review: reviewPending('customs'),
+    review: FIRM_REVIEW,
   },
 ];
 
-/** Additional areas appear only once the client confirms what the advocates actually undertake. */
+/**
+ * Other areas of practice (client instruction, 23 Dec 2026: the firm acts in all kinds of matters,
+ * with priority to matrimonial and customs work). Each card is a short overview with an enquiry link;
+ * none has its own page yet, so no thin pages are published.
+ * `category` must be a value in ENQUIRY_CATEGORIES (shared/src/index.js).
+ */
 export const otherPracticeAreas = [
-  pending('Additional practice area #1 — only list work the advocates actually undertake.', 'Additional practice area'),
-  pending('Additional practice area #2 — only list work the advocates actually undertake.', 'Additional practice area'),
-  pending('Additional practice area #3 — only list work the advocates actually undertake.', 'Additional practice area'),
+  {
+    category: 'criminal',
+    title: 'Criminal law',
+    summary: 'Advice and representation from the first complaint or FIR through bail, trial and appeal.',
+    examples: ['Bail and anticipatory bail', 'FIRs, complaints and police proceedings', 'Trial defence and private complaints', 'Quashing petitions, appeals and revisions'],
+    law: 'Bharatiya Nyaya Sanhita, 2023 and Bharatiya Nagarik Suraksha Sanhita, 2023',
+  },
+  {
+    category: 'civil',
+    title: 'Civil disputes',
+    summary: 'Suits and applications to enforce rights, recover money or stop a wrong from continuing.',
+    examples: ['Money recovery suits', 'Injunctions and declarations', 'Breach of contract and specific performance', 'Execution of decrees'],
+    law: 'Code of Civil Procedure, 1908 and Specific Relief Act, 1963',
+  },
+  {
+    category: 'consumer',
+    title: 'Consumer cases',
+    summary: 'Complaints about defective goods and deficient services before the Consumer Commissions.',
+    examples: ['Delayed possession by builders', 'Rejected insurance claims', 'Banking and service deficiencies', 'Defective products'],
+    law: 'Consumer Protection Act, 2019',
+  },
+  {
+    category: 'property',
+    title: 'Property and tenancy',
+    summary: 'Disputes over ownership, possession and the division of family property, and landlord–tenant matters.',
+    examples: ['Title and possession disputes', 'Partition of family property', 'Eviction and rent disputes', 'Sale, gift and will documentation issues'],
+    law: 'Transfer of Property Act, 1882 and Delhi Rent Control Act, 1958',
+  },
+  {
+    category: 'cheque',
+    title: 'Cheque bounce and recovery',
+    summary: 'Statutory demand notices, complaints and defence when a cheque is dishonoured.',
+    examples: ['Sending or replying to a legal demand notice', 'Filing a complaint after dishonour', 'Defending a cheque bounce case', 'Settlement and compounding'],
+    law: 'Negotiable Instruments Act, 1881, section 138',
+  },
+  {
+    category: 'writ',
+    title: 'Writ petitions',
+    summary: 'Challenges to the action or inaction of the government and public authorities before the High Court and the Supreme Court.',
+    examples: ['Writs against government departments', 'Service and employment matters', 'Habeas corpus petitions', 'Enforcement of fundamental rights'],
+    law: 'Constitution of India, Articles 32 and 226',
+  },
 ];
+
+export const otherPracticeIntro = {
+  title: 'Other areas of practice',
+  body: 'Matrimonial and customs work is our priority, but we act in legal matters of every kind. From understanding your concern to resolving it in court, we take care of each step, and we take the time to understand the issue before we act on it.',
+  cta: 'Submit an enquiry to get started',
+};
 
 export const practiceAreaBySlug = (slug) => practiceAreas.find((p) => p.slug === slug);

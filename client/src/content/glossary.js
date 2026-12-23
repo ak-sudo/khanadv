@@ -1,4 +1,4 @@
-import { pending } from '../lib/pending.js';
+import { FIRM_REVIEW } from './practiceAreas.js';
 
 /**
  * Plain-language definitions of terms used on this site. General information, drafted for advocate review.
@@ -130,7 +130,5 @@ export const glossaryGroups = [
   { id: 'customs', title: 'Customs' },
 ];
 
-export const glossaryReview = {
-  reviewedBy: pending('A qualified advocate must review every glossary definition and be named as reviewer.', 'Reviewer to be named'),
-  reviewedOn: pending("Date of the advocate's review of the glossary.", 'Review date pending'),
-};
+/** Glossary drafts accepted by the firm on 23 Dec 2026. */
+export const glossaryReview = FIRM_REVIEW;

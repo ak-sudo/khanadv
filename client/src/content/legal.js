@@ -1,8 +1,5 @@
-import { pending } from '../lib/pending.js';
-
-/** Disclaimer starting point from AGENTS.md §9. The client's lawyer must approve the final text. */
+/** Website disclaimer, approved by the client (23 Dec 2026). */
 export const disclaimer = {
-  approval: pending('The responsible advocate must approve the final disclaimer wording against Bar Council of India rules.', 'Disclaimer awaiting approval'),
   short:
     'Information on this website is general information, not legal advice. Viewing the site or sending an enquiry does not create an advocate-client relationship.',
   paragraphs: [
@@ -13,11 +10,11 @@ export const disclaimer = {
   ],
 };
 
-/** Draft privacy notice. Retention period and privacy contact must be agreed with the client. */
+/** Privacy notice approved by the client (23 Dec 2026), including the 6-month retention period. */
 export const privacyNotice = {
-  approval: pending('Privacy notice is a draft and must be reviewed against the Digital Personal Data Protection Act, 2023 and approved by the client.', 'Draft notice'),
-  lastUpdated: pending('Date the approved privacy notice takes effect.', 'Date to be confirmed'),
-  retention: pending('Retention period for enquiries agreed with the client (the system default is 365 days after closure).', 'Retention period to be confirmed'),
+  lastUpdated: '23 December 2026',
+  // Agreed with the client on 23 Dec 2026. Keep RETENTION_DAYS on the server in step (180).
+  retention: 'We keep enquiry details for 6 months after the enquiry is closed, unless the firm is engaged on the matter or the law requires us to keep them for longer. They are then deleted.',
   sections: [
     {
       heading: 'What we collect',
@@ -30,6 +27,14 @@ export const privacyNotice = {
       heading: 'Why we use it',
       body: [
         'We use these details only to respond to your enquiry, to check for conflicts of interest, and to decide whether the firm is able to help. We process them on the basis of the consent you give when you submit the form, and you may withdraw that consent at any time.',
+        'Online enquiries can be made 24 hours a day, every day of the week. We usually reply within 3 to 5 hours.',
+      ],
+    },
+    {
+      heading: 'Translation',
+      body: [
+        'The website is written in English. If you choose another language from the language menu, the page is translated by Google Translate: the page text is sent to Google for translation and Google\'s own privacy policy applies. Nothing from Google is loaded unless you choose a language. Your choice is remembered in a cookie on this site until you switch back to English.',
+        'Translations are automatic and may be inaccurate. The English text is the authoritative version.',
       ],
     },
     {
@@ -51,4 +56,23 @@ export const privacyNotice = {
       ],
     },
   ],
+};
+
+/**
+ * Bar Council of India click-through notice, shown on a visitor's first visit (client decision, 23 Dec 2026).
+ * Rule 36 of the Bar Council of India Rules restricts advocates from soliciting work or advertising.
+ */
+export const barCouncilNotice = {
+  title: 'Disclaimer',
+  paragraphs: [
+    'The Bar Council of India does not permit advocates to solicit work or advertise. By clicking "I agree", you acknowledge that:',
+  ],
+  points: [
+    'there has been no advertisement, personal communication, solicitation, invitation or inducement of any sort from the firm or its advocates to solicit work through this website;',
+    'you wish to obtain information about the firm and its advocates of your own accord, for your own information and use;',
+    'the information on this website is not legal advice, and using it does not create an advocate-client relationship;',
+    'the firm is not liable for any action you take in reliance on material on this website.',
+  ],
+  agree: 'I agree',
+  decline: 'Leave site',
 };

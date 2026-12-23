@@ -2,13 +2,10 @@ import { Link } from 'react-router';
 import { CtaBand } from '../components/CtaBand.jsx';
 import { ArrowRight } from '../components/Icons.jsx';
 import { PageHeader } from '../components/PageHeader.jsx';
-import { Pending } from '../components/Pending.jsx';
-import { otherPracticeAreas, practiceAreas } from '../content/practiceAreas.js';
-import { isPending } from '../lib/pending.js';
-import { SHOW_PREVIEW } from '../lib/siteEnv.js';
+import { OtherPracticeAreas } from '../components/OtherPracticeAreas.jsx';
+import { practiceAreas } from '../content/practiceAreas.js';
 
 export default function PracticeAreasPage() {
-  const others = otherPracticeAreas.filter((a) => SHOW_PREVIEW || !isPending(a));
   return (
     <>
       <PageHeader
@@ -18,7 +15,7 @@ export default function PracticeAreasPage() {
         ]}
         eyebrow="Practice areas"
         title="Where we can help"
-        lead="The firm concentrates on matrimonial and family matters and on customs law. Each guide explains the law and the process in plain language."
+        lead="The firm acts in legal matters of every kind, with priority to matrimonial and family matters and customs law. Each guide explains the law and the process in plain language."
       />
       <div className="bg-ivory-50">
         <div className="page-container py-16 md:py-24">
@@ -33,15 +30,8 @@ export default function PracticeAreasPage() {
                 </Link>
               </li>
             ))}
-            {others.map((area, i) => (
-              <li key={i} className="grid gap-4 rounded-[2rem] border border-dashed border-stone-dark px-8 py-7 md:grid-cols-12">
-                <span className="font-display text-lg text-stone-dark md:col-span-1">0{practiceAreas.length + i + 1}</span>
-                <span className="font-display text-2xl text-navy md:col-span-11">
-                  <Pending value={area} tag="Unconfirmed" />
-                </span>
-              </li>
-            ))}
           </ul>
+          <OtherPracticeAreas headingLevel={2} className="mt-20 md:mt-28" />
         </div>
       </div>
       <CtaBand />
