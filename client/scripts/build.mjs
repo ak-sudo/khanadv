@@ -11,7 +11,7 @@
 import { rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build } from 'vite';
+import { build, loadEnv } from 'vite';
 import { collectUnverified, scanBuiltOutput } from './content-audit.mjs';
 import { prerender } from './prerender.mjs';
 
@@ -28,7 +28,11 @@ const outDir = isAudit ? 'dist-audit' : 'dist';
 const ssrDir = isAudit ? 'dist-audit-ssr' : 'dist-ssr';
 process.env.VITE_SITE_ENV = siteEnv;
 // The audit build always uses localhost URLs, so it cannot pass for a real deployment.
-const siteUrl = (isAudit ? 'http://localhost:4173' : process.env.VITE_SITE_URL || (target === 'production' ? '' : 'http://localhost:4173')).replace(/\/$/, '');
+// VITE_SITE_URL comes from the environment, or else from client/.env.production (production builds) /
+// client/.env.staging (staging builds). client/.env (localhost, for development) is deliberately not used here.
+const fileEnv = isAudit ? {} : loadEnv(target, root, 'VITE_');
+const fromFile = fileEnv.VITE_SITE_URL && !fileEnv.VITE_SITE_URL.includes('localhost') ? fileEnv.VITE_SITE_URL : '';
+const siteUrl = (isAudit ? 'http://localhost:4173' : process.env.VITE_SITE_URL || fromFile || (target === 'production' ? '' : 'http://localhost:4173')).replace(/\/$/, '');
 if (isAudit) {
   console.warn('\n⚠ LOCAL AUDIT BUILD: production rendering for Lighthouse/SEO checks on localhost only. Do not deploy client/dist-audit.');
 } else if (!siteUrl || (target === 'production' && !siteUrl.startsWith('https://'))) {
